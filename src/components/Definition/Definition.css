@@ -1,0 +1,55 @@
+.definition {
+  font-family: 'Lora', serif;
+
+  h1 {
+    font-size: 3rem;
+  }
+
+  input,
+  textarea,
+  select {
+    font-family: 'Lora', serif;
+    background: none;
+    color: inherit;
+
+    border: none;
+    border-radius: 0;
+    border-bottom: 2px solid #dfc9b8;
+
+    transition: border-color 0.5s;
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    outline: none;
+    border-bottom: 2px solid #452c19;
+  }
+
+  input {
+    width: 100%;
+    font-size: 3rem;
+  }
+
+  select {
+    font-size: 1rem;
+
+    appearance: none;
+
+    &,
+    &::picker(select) {
+      appearance: base-select;
+    }
+  }
+
+  textarea {
+    width: 100%;
+    font-size: 1rem;
+    resize: none;
+    height: 5rem;
+  }
+
+  .date {
+    text-align: right;
+  }
+}
