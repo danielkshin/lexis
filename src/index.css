@@ -1,6 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
 
 :root {
+  font-family: 'Lora', serif;
   color-scheme: light dark;
 
   font-synthesis: none;
@@ -24,4 +25,30 @@ body {
 h1,
 p {
   margin: 0;
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 0.5s;
+}
+
+a:hover:not([aria-disabled='true']),
+a:focus-visible {
+  text-decoration-color: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+a[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: default;
 }

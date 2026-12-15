@@ -1,14 +1,13 @@
 .definition {
-  font-family: 'Lora', serif;
-
-  h1 {
+  h1,
+  input {
     font-size: 3rem;
+    font-weight: bold;
   }
 
   input,
   textarea,
   select {
-    font-family: 'Lora', serif;
     background: none;
     color: inherit;
 
@@ -28,11 +27,11 @@
 
   input {
     width: 100%;
-    font-size: 3rem;
   }
 
   select {
     font-size: 1rem;
+    font-style: italic;
 
     appearance: none;
 
@@ -46,10 +45,15 @@
     width: 100%;
     font-size: 1rem;
     resize: none;
-    height: 5rem;
+    overflow: hidden;
+    min-height: 5rem;
   }
 
   .date {
     text-align: right;
+  }
+
+  .text {
+    white-space: pre-wrap;
   }
 }
