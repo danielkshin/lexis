@@ -1,3 +1,19 @@
 .app {
-  width: clamp(15rem, 50vw, 30rem);
+  width: min(95%, 30rem);
+  min-width: 0;
+}
+
+@media (max-width: 40rem) {
+  .nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+
+    padding: 1rem;
+  }
 }

@@ -6,7 +6,7 @@ const App = () => {
     <div className="app">
       <Definition />
       <div className="nav">
-        <a>define</a> <a>archive</a> <a>about</a>
+        <a>define</a> · <a>archive</a> · <a>about</a>
       </div>
     </div>
   );

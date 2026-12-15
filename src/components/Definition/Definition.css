@@ -1,8 +1,13 @@
 .definition {
+
   h1,
   input {
-    font-size: 3rem;
+    font-size: clamp(2rem, 10vw, 3rem);
     font-weight: bold;
+  }
+
+  h1 {
+    overflow-wrap: anywhere;
   }
 
   input,

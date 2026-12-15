@@ -10,16 +10,31 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   background-color: #f1e2d6;
   color: #452c19;
 
+  margin: 0;
+}
+
+#root {
   display: flex;
   justify-content: center;
   align-items: center;
+  min-height: 100dvh;
+  padding: 1.5rem;
+}
 
-  margin: 0;
-  height: 100dvh;
+@media (max-width: 40rem) {
+  #root {
+    padding-bottom: 5rem;
+  }
 }
 
 h1,
