@@ -28,13 +28,7 @@ body {
   justify-content: center;
   align-items: center;
   min-height: 100dvh;
-  padding: 1.5rem;
-}
-
-@media (max-width: 40rem) {
-  #root {
-    padding-bottom: 5rem;
-  }
+  padding: 1.5rem 1.5rem 5rem;
 }
 
 h1,
