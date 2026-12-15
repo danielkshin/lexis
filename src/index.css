@@ -58,6 +58,11 @@ a:focus-visible {
 }
 
 a[aria-disabled='true'] {
-  opacity: 0.5;
+  color: #9b8778;
   cursor: default;
+}
+
+::placeholder {
+  color: #9b8778;
+  opacity: 1;
 }

@@ -1,0 +1,23 @@
+.archive {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+
+  .word {
+    font-size: 1.5rem;
+  }
+
+  .text {
+    white-space: pre-wrap;
+  }
+
+  .date {
+    text-align: right;
+    color: #9b8778;
+  }
+
+  .empty {
+    text-align: center;
+    color: #9b8778;
+  }
+}
