@@ -4,6 +4,7 @@ import {
   type Entry,
   type PartOfSpeech,
   PARTS_OF_SPEECH,
+  PRONUNCIATION,
   entryStore,
   formatDateKey,
   todayKey,
@@ -14,8 +15,6 @@ interface Draft {
   partOfSpeech: PartOfSpeech;
   definition: string;
 }
-
-const PRONUNCIATION = 'ˈlɛk.sɪs';
 
 const EMPTY_DRAFT: Draft = {
   word: '',

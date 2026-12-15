@@ -5,6 +5,9 @@ export const PARTS_OF_SPEECH = [
   'adverb',
 ] as const;
 
+/** Shown on every entry as the app's signature. */
+export const PRONUNCIATION = 'ˈlɛk.sɪs';
+
 export type PartOfSpeech = (typeof PARTS_OF_SPEECH)[number];
 
 /** A local calendar date, formatted YYYY-MM-DD. */
