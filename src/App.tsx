@@ -1,5 +1,5 @@
 import 'App.css';
-import { Link, Route, Routes } from 'react-router';
+import { NavLink, Route, Routes } from 'react-router';
 import { About, Archive, Define } from 'pages';
 
 const App = () => (
@@ -11,8 +11,17 @@ const App = () => (
       <Route path="*" element={<Define />} />
     </Routes>
     <div className="nav">
-      <Link to="/">define</Link> · <Link to="/archive">archive</Link> ·{' '}
-      <Link to="/about">about</Link>
+      <NavLink to="/" data-text="define">
+        define
+      </NavLink>{' '}
+      ·{' '}
+      <NavLink to="/archive" data-text="archive">
+        archive
+      </NavLink>{' '}
+      ·{' '}
+      <NavLink to="/about" data-text="about">
+        about
+      </NavLink>
     </div>
   </div>
 );

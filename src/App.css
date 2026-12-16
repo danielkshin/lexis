@@ -20,7 +20,19 @@
   pointer-events: none;
 
   a {
+    display: inline-grid;
     pointer-events: auto;
+
+    &::after {
+      content: attr(data-text);
+      height: 0;
+      font-weight: bold;
+      visibility: hidden;
+    }
+  }
+
+  a.active {
+    font-weight: bold;
   }
 }
 
