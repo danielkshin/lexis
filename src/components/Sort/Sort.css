@@ -1,0 +1,11 @@
+.sort.definition {
+  display: flex;
+
+  select {
+    line-height: 1;
+    font-style: normal;
+    font-weight: normal;
+    color: var(--color-text-secondary);
+    transition: border-color 0.5s;
+  }
+}

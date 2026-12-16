@@ -1,0 +1,128 @@
+.definition {
+
+  h1,
+  input {
+    font-size: clamp(2rem, 10vw, 3rem);
+    font-weight: bold;
+    line-height: var(--row);
+  }
+
+  h1 {
+    overflow-wrap: anywhere;
+  }
+
+  input,
+  textarea,
+  select {
+    background: none;
+    color: inherit;
+
+    border: none;
+    border-radius: 0;
+    border-bottom: 2px solid var(--color-border);
+
+    transition: border-color 0.5s;
+  }
+
+  input:focus,
+  textarea:focus {
+    outline: none;
+    border-bottom: 2px solid var(--color-text-primary);
+  }
+
+  select:focus {
+    outline: none;
+  }
+
+  select:open {
+    border-bottom: 2px solid var(--color-text-primary);
+  }
+
+  input {
+    width: 100%;
+  }
+
+  select {
+    font-size: 1rem;
+    font-style: italic;
+    cursor: pointer;
+
+    appearance: none;
+
+    &,
+    &::picker(select) {
+      appearance: base-select;
+    }
+
+    &::picker-icon {
+      align-self: center;
+      font-size: 0.6em;
+      font-style: normal;
+      color: var(--color-text-secondary);
+    }
+
+    &::picker(select) {
+      margin-top: 0.25rem;
+      padding: 0.25rem 0;
+      background: var(--color-background);
+      border: 1px solid var(--color-border);
+      border-radius: 0.5rem;
+      opacity: 0;
+      transition:
+        opacity 0.2s,
+        overlay 0.2s allow-discrete,
+        display 0.2s allow-discrete;
+    }
+
+    &:open::picker(select) {
+      opacity: 1;
+
+      @starting-style {
+        opacity: 0;
+      }
+    }
+
+    option {
+      cursor: pointer;
+
+      padding: 0.25rem 0.75rem;
+      font-style: normal;
+      color: var(--color-text-primary);
+
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      transition: text-decoration-color 0.5s;
+
+      &:hover,
+      &:focus-visible {
+        text-decoration-color: inherit;
+        background: none;
+        outline: none;
+      }
+
+      &:checked {
+        font-weight: bold;
+      }
+
+      &::checkmark {
+        display: none;
+      }
+    }
+  }
+
+  textarea {
+    width: 100%;
+    font-size: 1rem;
+    resize: none;
+    overflow: hidden;
+    min-height: 5rem;
+  }
+
+  .date {
+    text-align: right;
+  }
+
+  .text {
+    white-space: pre-wrap;
+  }
+}

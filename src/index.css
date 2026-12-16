@@ -1,8 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+
 :root {
+  font-family: 'Lora', serif;
   color-scheme: light dark;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  --color-background: #f1e2d6;
+  --color-text-primary: #452c19;
+  --color-text-secondary: #9b8778;
+  --color-border: #dfc9b8;
+
+  /* Shared page layout.
+    --line is where the word sits, measured from the top of the screen
+    --row is the word's line height
+    --gutter is the side padding around every page
+    --max is the text column's widest size
+    --word-top is where the word's row starts, so the word centers on --line */
+  --line: 35dvh;
+  --row: clamp(2.75rem, 13vw, 4rem);
+  --word-top: calc(var(--line) - var(--row) / 2);
+  --gutter: 1.5rem;
+  --max: 30rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+
+  margin: 0;
+}
+
+#root {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100dvh;
+  padding: var(--word-top) var(--gutter) 7rem;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 0.5s;
+}
+
+a:hover:not([aria-disabled='true']),
+a:focus-visible {
+  text-decoration-color: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+a[aria-disabled='true'] {
+  color: var(--color-text-secondary);
+  cursor: default;
+}
+
+::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 1;
 }

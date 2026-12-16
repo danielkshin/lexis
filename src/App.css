@@ -1,0 +1,43 @@
+.app {
+  width: 100%;
+  max-width: var(--max);
+  min-width: 0;
+}
+
+.nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+
+  padding: 2.5rem 1rem 1rem;
+  background: linear-gradient(to bottom, transparent, var(--color-background) 2rem);
+
+  pointer-events: none;
+
+  a {
+    display: inline-grid;
+    pointer-events: auto;
+
+    &::after {
+      content: attr(data-text);
+      height: 0;
+      font-weight: bold;
+      visibility: hidden;
+    }
+  }
+
+  a.active {
+    font-weight: bold;
+  }
+}
+
+@media (min-width: 30rem) {
+  .nav {
+    padding-bottom: 3rem;
+  }
+}

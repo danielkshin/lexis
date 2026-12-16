@@ -1,0 +1,128 @@
+.scroll-menu {
+  padding-inline: var(--gutter);
+
+  position: fixed;
+  inset: 0;
+
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scroll-snap-type: y mandatory;
+  /* Snap rows to the line instead of the screen's top edge. */
+  scroll-padding-top: var(--word-top);
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  &.still {
+    overflow: hidden;
+  }
+
+  .list {
+    max-width: var(--max);
+    margin: 0 auto;
+    /* Room above and below so the first and last words can reach the line. */
+    padding: var(--word-top) 0 calc(100dvh - var(--word-top) - var(--row));
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    height: var(--row);
+    line-height: var(--row);
+    font-size: clamp(2rem, 10vw, 3rem);
+    color: var(--color-text-secondary);
+
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+
+    scroll-snap-align: start;
+    transition:
+      opacity 0.3s,
+      color 0.3s;
+  }
+
+  li.current {
+    color: var(--color-text-primary);
+    font-weight: bold;
+  }
+
+  .word {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .aside {
+    flex-shrink: 0;
+    line-height: 1;
+    margin-left: auto;
+    font-size: 1rem;
+    font-weight: normal;
+    color: var(--color-text-secondary);
+    transition: opacity 0.3s;
+  }
+
+  /* At rest, only the current word shows. While searching, the list stays visible. */
+  &:not(.scrolling):not(.searching) li:not(.current) {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &.scrolling li.search,
+  li.search:not(.current) {
+    pointer-events: none;
+  }
+
+  &:not(.scrolling) li.current {
+    height: auto;
+
+    .word {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .aside {
+      opacity: 0;
+    }
+  }
+
+  li.search {
+    overflow: visible;
+    color: var(--color-text-primary);
+
+    .search-field {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+
+  li.search .sort {
+    flex-shrink: 0;
+    margin-left: auto;
+    align-self: flex-end;
+  }
+
+  .detail {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+
+    font-size: 1rem;
+    font-weight: normal;
+    line-height: normal;
+    color: var(--color-text-primary);
+    white-space: normal;
+
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  &.scrolling .detail {
+    opacity: 0;
+  }
+}

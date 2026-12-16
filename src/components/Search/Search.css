@@ -1,0 +1,28 @@
+.search-field {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  font-weight: bold;
+  color: inherit;
+  background: none;
+
+  border: none;
+  border-radius: 0;
+  border-bottom: 2px solid var(--color-border);
+  transition: border-color 0.5s;
+
+  &:focus {
+    outline: none;
+    border-bottom-color: var(--color-text-primary);
+  }
+
+  &::placeholder {
+    font-weight: normal;
+    transition: color 0.3s;
+  }
+
+  &.active::placeholder {
+    font-weight: bold;
+    color: var(--color-text-primary);
+  }
+}
