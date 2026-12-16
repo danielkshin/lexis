@@ -1,3 +1,7 @@
 export { default as Definition } from 'components/Definition/Definition';
-export { default as About } from 'components/About/About';
-export { default as Archive } from 'components/Archive/Archive';
+export { default as DefinitionForm } from 'components/DefinitionForm/DefinitionForm';
+export { default as Search } from 'components/Search/Search';
+export {
+  default as ScrollMenu,
+  type ScrollMenuRow,
+} from 'components/ScrollMenu/ScrollMenu';

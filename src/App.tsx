@@ -1,6 +1,6 @@
 import 'App.css';
 import { useState } from 'react';
-import { About, Archive, Definition } from 'components';
+import { About, Archive, Define } from 'pages';
 
 type Page = 'define' | 'archive' | 'about';
 
@@ -13,7 +13,7 @@ const App = () => {
 
   return (
     <div className="app">
-      {page === 'define' && <Definition />}
+      {page === 'define' && <Define />}
       {page === 'archive' && <Archive />}
       {page === 'about' && <About />}
       <div className="nav">

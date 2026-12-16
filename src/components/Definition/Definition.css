@@ -19,7 +19,7 @@
 
     border: none;
     border-radius: 0;
-    border-bottom: 2px solid #dfc9b8;
+    border-bottom: 2px solid var(--color-border);
 
     transition: border-color 0.5s;
   }
@@ -28,7 +28,7 @@
   textarea:focus,
   select:focus {
     outline: none;
-    border-bottom: 2px solid #452c19;
+    border-bottom: 2px solid var(--color-text-primary);
   }
 
   input {

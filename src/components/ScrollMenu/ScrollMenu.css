@@ -1,4 +1,4 @@
-.archive {
+.scroll-menu {
   padding-inline: var(--gutter);
 
   position: fixed;
@@ -15,7 +15,7 @@
     display: none;
   }
 
-  &.empty {
+  &.still {
     overflow: hidden;
   }
 
@@ -23,7 +23,7 @@
     max-width: var(--max);
     margin: 0 auto;
     /* Room above and below so the first and last words can reach the line. */
-    padding: var(--word-top) 0 100dvh;
+    padding: var(--word-top) 0 calc(100dvh - var(--word-top) - var(--row));
     list-style: none;
   }
 
@@ -32,7 +32,7 @@
     height: var(--row);
     line-height: var(--row);
     font-size: clamp(2rem, 10vw, 3rem);
-    color: #9b8778;
+    color: var(--color-text-secondary);
 
     white-space: nowrap;
     overflow: hidden;
@@ -45,7 +45,7 @@
   }
 
   li.current {
-    color: #452c19;
+    color: var(--color-text-primary);
     font-weight: bold;
   }
 
@@ -55,43 +55,16 @@
     pointer-events: none;
   }
 
-  li.search {
-    overflow: visible;
-    color: #452c19;
-
-    input {
-      width: 100%;
-      height: 100%;
-      padding: 0;
-      font-weight: bold;
-      color: inherit;
-      background: none;
-
-      border: none;
-      border-radius: 0;
-      border-bottom: 2px solid #dfc9b8;
-      transition: border-color 0.5s;
-
-      &:focus {
-        outline: none;
-        border-bottom-color: #452c19;
-      }
-
-      &::placeholder {
-        transition: color 0.3s;
-      }
-    }
-  }
-
-  li.search.current input::placeholder {
-    color: #452c19;
-  }
-
   &:not(.scrolling) li.current {
     height: auto;
     white-space: normal;
     overflow: visible;
     overflow-wrap: anywhere;
+  }
+
+  li.search {
+    overflow: visible;
+    color: var(--color-text-primary);
   }
 
   .detail {
@@ -103,7 +76,7 @@
     font-size: 1rem;
     font-weight: normal;
     line-height: normal;
-    color: #452c19;
+    color: var(--color-text-primary);
     white-space: normal;
 
     pointer-events: none;
