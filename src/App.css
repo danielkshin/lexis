@@ -14,11 +14,18 @@
   justify-content: center;
   gap: 1rem;
 
-  padding: 1rem;
+  padding: 2.5rem 1rem 1rem;
+  background: linear-gradient(to bottom, transparent, #f1e2d6 2rem);
+
+  pointer-events: none;
+
+  a {
+    pointer-events: auto;
+  }
 }
 
 @media (min-width: 30rem) {
   .nav {
-    bottom: 2rem;
+    padding-bottom: 3rem;
   }
 }

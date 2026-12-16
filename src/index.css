@@ -40,7 +40,7 @@ body {
   justify-content: center;
   align-items: flex-start;
   min-height: 100dvh;
-  padding: var(--word-top) var(--gutter) 5rem;
+  padding: var(--word-top) var(--gutter) 7rem;
 }
 
 h1,
