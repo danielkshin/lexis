@@ -93,6 +93,8 @@ const DefinitionForm = ({
         }
         footer={
           <>
+            {formatDateKey(date)}
+            <br />
             {onCancel && (
               <>
                 <a href="#" onClick={action(onCancel)}>
@@ -103,8 +105,7 @@ const DefinitionForm = ({
             )}
             <a href="#" aria-disabled={!canSave} onClick={action(save)}>
               save
-            </a>{' '}
-            · {formatDateKey(date)}
+            </a>
           </>
         }
       >

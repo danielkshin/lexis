@@ -33,10 +33,11 @@ const Define = () => {
         partOfSpeech={entry.partOfSpeech}
         footer={
           <>
+            {formatDateKey(date)}
+            <br />
             <a href="#" onClick={action(() => setEditing(true))}>
               edit
-            </a>{' '}
-            · {formatDateKey(date)}
+            </a>
           </>
         }
       >
