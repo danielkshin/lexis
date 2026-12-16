@@ -1,36 +1,20 @@
 import 'App.css';
-import { useState } from 'react';
+import { Link, Route, Routes } from 'react-router';
 import { About, Archive, Define } from 'pages';
 
-type Page = 'define' | 'archive' | 'about';
-
-const App = () => {
-  const [page, setPage] = useState<Page>('define');
-  const go = (to: Page) => (e: React.MouseEvent) => {
-    e.preventDefault();
-    setPage(to);
-  };
-
-  return (
-    <div className="app">
-      {page === 'define' && <Define />}
-      {page === 'archive' && <Archive />}
-      {page === 'about' && <About />}
-      <div className="nav">
-        <a href="#" onClick={go('define')}>
-          define
-        </a>{' '}
-        ·{' '}
-        <a href="#" onClick={go('archive')}>
-          archive
-        </a>{' '}
-        ·{' '}
-        <a href="#" onClick={go('about')}>
-          about
-        </a>
-      </div>
+const App = () => (
+  <div className="app">
+    <Routes>
+      <Route path="/" element={<Define />} />
+      <Route path="/archive" element={<Archive />} />
+      <Route path="/about" element={<About />} />
+      <Route path="*" element={<Define />} />
+    </Routes>
+    <div className="nav">
+      <Link to="/">define</Link> · <Link to="/archive">archive</Link> ·{' '}
+      <Link to="/about">about</Link>
     </div>
-  );
-};
+  </div>
+);
 
 export default App;
