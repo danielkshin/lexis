@@ -47,6 +47,15 @@ export const formatDateKey = (date: DateKey): string => {
   });
 };
 
+export const formatShortDateKey = (date: DateKey): string => {
+  const [y, m, d] = date.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
+};
+
 const STORAGE_KEY = 'lexis:entries';
 
 const readAll = (): Record<DateKey, Entry> => {

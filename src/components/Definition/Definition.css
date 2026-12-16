@@ -25,9 +25,16 @@
   }
 
   input:focus,
-  textarea:focus,
+  textarea:focus {
+    outline: none;
+    border-bottom: 2px solid var(--color-text-primary);
+  }
+
   select:focus {
     outline: none;
+  }
+
+  select:open {
     border-bottom: 2px solid var(--color-text-primary);
   }
 
@@ -38,12 +45,64 @@
   select {
     font-size: 1rem;
     font-style: italic;
+    cursor: pointer;
 
     appearance: none;
 
     &,
     &::picker(select) {
       appearance: base-select;
+    }
+
+    &::picker-icon {
+      align-self: center;
+      font-size: 0.6em;
+      font-style: normal;
+      color: var(--color-text-secondary);
+    }
+
+    &::picker(select) {
+      margin-top: 0.25rem;
+      padding: 0.25rem 0;
+      background: var(--color-background);
+      border: 1px solid var(--color-border);
+      border-radius: 0.5rem;
+      opacity: 0;
+      transition:
+        opacity 0.2s,
+        overlay 0.2s allow-discrete,
+        display 0.2s allow-discrete;
+    }
+
+    &:open::picker(select) {
+      opacity: 1;
+
+      @starting-style {
+        opacity: 0;
+      }
+    }
+
+    option {
+      cursor: pointer;
+
+      padding: 0.25rem 0.75rem;
+      font-style: normal;
+      color: var(--color-text-primary);
+
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      transition: text-decoration-color 0.5s;
+
+      &:hover,
+      &:focus-visible {
+        text-decoration-color: inherit;
+        background: none;
+        outline: none;
+      }
+
+      &::checkmark {
+        display: none;
+      }
     }
   }
 

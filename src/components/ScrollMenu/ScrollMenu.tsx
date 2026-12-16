@@ -1,6 +1,7 @@
 import './ScrollMenu.css';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import Search from 'components/Search/Search';
+import Sort from 'components/Sort/Sort';
 
 const SETTLE_MS = 700;
 const OPEN_THRESHOLD = 0.5;
@@ -15,17 +16,29 @@ const isMouseWheel = (e: WheelEvent) => {
 export interface ScrollMenuRow {
   key: string;
   label: ReactNode;
+  aside?: ReactNode;
   detail?: ReactNode;
 }
 
 interface ScrollMenuProps {
   rows: ScrollMenuRow[];
   search?: { value: string; onChange: (query: string) => void };
+  sort?: {
+    value: string;
+    options: { value: string; label: string }[];
+    onChange: (value: string) => void;
+  };
   intro?: ScrollMenuRow;
   className?: string;
 }
 
-const ScrollMenu = ({ rows, search, intro, className }: ScrollMenuProps) => {
+const ScrollMenu = ({
+  rows,
+  search,
+  sort,
+  intro,
+  className,
+}: ScrollMenuProps) => {
   // Index into the rows: 0 is the search field (when shown), then words.
   const [current, setCurrent] = useState(0);
   const [scrolling, setScrolling] = useState(false);
@@ -135,7 +148,8 @@ const ScrollMenu = ({ rows, search, intro, className }: ScrollMenuProps) => {
 
   const item = (row: ScrollMenuRow, isCurrent: boolean) => (
     <>
-      {row.label}
+      <span className="word">{row.label}</span>
+      {row.aside && <span className="aside">{row.aside}</span>}
       {isCurrent && row.detail && <div className="detail">{row.detail}</div>}
     </>
   );
@@ -160,12 +174,17 @@ const ScrollMenu = ({ rows, search, intro, className }: ScrollMenuProps) => {
             {intro && showIntro ? (
               item(intro, current === 0)
             ) : (
-              <Search
-                ref={searchRef}
-                value={search.value}
-                onChange={search.onChange}
-                active={current === 0}
-              />
+              <>
+                <Search
+                  ref={searchRef}
+                  value={search.value}
+                  onChange={search.onChange}
+                  active={current === 0}
+                />
+                {sort && (
+                  <Sort key={scrolling ? 'scrolling' : 'still'} {...sort} />
+                )}
+              </>
             )}
           </li>
         )}

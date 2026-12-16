@@ -17,10 +17,12 @@
   }
 
   &::placeholder {
+    font-weight: normal;
     transition: color 0.3s;
   }
 
   &.active::placeholder {
+    font-weight: bold;
     color: var(--color-text-primary);
   }
 }
