@@ -8,6 +8,18 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  /* Shared page layout.
+    --line is where the word sits, measured from the top of the screen
+    --row is the word's line height
+    --gutter is the side padding around every page
+    --max is the text column's widest size
+    --word-top is where the word's row starts, so the word centers on --line */
+  --line: 35dvh;
+  --row: clamp(2.75rem, 13vw, 4rem);
+  --word-top: calc(var(--line) - var(--row) / 2);
+  --gutter: 1.5rem;
+  --max: 30rem;
 }
 
 *,
@@ -26,9 +38,9 @@ body {
 #root {
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
   min-height: 100dvh;
-  padding: 1.5rem 1.5rem 5rem;
+  padding: var(--word-top) var(--gutter) 5rem;
 }
 
 h1,

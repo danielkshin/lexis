@@ -1,5 +1,6 @@
 .app {
-  width: min(95%, 30rem);
+  width: 100%;
+  max-width: var(--max);
   min-width: 0;
 }
 

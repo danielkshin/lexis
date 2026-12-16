@@ -4,6 +4,7 @@
   input {
     font-size: clamp(2rem, 10vw, 3rem);
     font-weight: bold;
+    line-height: var(--row);
   }
 
   h1 {
