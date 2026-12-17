@@ -4,7 +4,9 @@ import { action } from 'lib/action';
 import {
   type DateKey,
   type PartOfSpeech,
+  DEFINITION_MAX,
   PARTS_OF_SPEECH,
+  WORD_MAX,
   formatDateKey,
 } from 'lib/entries';
 
@@ -72,6 +74,7 @@ const DefinitionForm = ({
             className="word"
             aria-label="word"
             placeholder="today's word?"
+            maxLength={WORD_MAX}
             value={draft.word}
             onChange={(e) => update('word', e.target.value)}
           />
@@ -114,6 +117,7 @@ const DefinitionForm = ({
           className="text"
           aria-label="definition"
           placeholder="Define ...."
+          maxLength={DEFINITION_MAX}
           value={draft.definition}
           onChange={(e) => update('definition', e.target.value)}
         />

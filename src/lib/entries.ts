@@ -3,7 +3,12 @@ export const PARTS_OF_SPEECH = [
   'verb',
   'adjective',
   'adverb',
+  'other',
 ] as const;
+
+/** Longest word and definition allowed. */
+export const WORD_MAX = 40;
+export const DEFINITION_MAX = 500;
 
 /** Shown on every entry as the app's signature. */
 export const PRONUNCIATION = 'ˈlɛk.sɪs';
