@@ -125,4 +125,12 @@
   &.scrolling .detail {
     opacity: 0;
   }
+
+  .detail .text {
+    max-height: 20dvh;
+  }
+
+  &:not(.scrolling) .detail a {
+    pointer-events: auto;
+  }
 }

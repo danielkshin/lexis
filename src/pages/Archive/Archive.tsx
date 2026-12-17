@@ -1,5 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Definition, ScrollMenu, type ScrollMenuRow } from 'components';
+import {
+  ClampedText,
+  Definition,
+  ScrollMenu,
+  type ScrollMenuRow,
+  WordView,
+} from 'components';
 import {
   type Entry,
   entryStore,
@@ -44,16 +50,28 @@ const ARCHIVE_ENTRY: Entry = {
   updatedAt: '',
 };
 
-const toRow = (entry: Entry): ScrollMenuRow => ({
+const toRow = (
+  entry: Entry,
+  onOpen?: (entry: Entry) => void,
+): ScrollMenuRow => ({
   key: entry.date || entry.word,
   label: entry.word,
   aside: entry.date && formatShortDateKey(entry.date),
   detail: (
     <Definition
       partOfSpeech={entry.partOfSpeech}
-      footer={entry.date && formatDateKey(entry.date)}
+      footer={!onOpen && entry.date && formatDateKey(entry.date)}
     >
-      {entry.definition}
+      {onOpen ? (
+        <ClampedText
+          footer={formatDateKey(entry.date)}
+          onMore={() => onOpen(entry)}
+        >
+          {entry.definition}
+        </ClampedText>
+      ) : (
+        entry.definition
+      )}
     </Definition>
   ),
 });
@@ -62,6 +80,7 @@ const Archive = () => {
   const [entries, setEntries] = useState<Entry[] | null>(null);
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<Sort>('word-asc');
+  const [open, setOpen] = useState<Entry | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -75,28 +94,40 @@ const Archive = () => {
 
   if (!entries) return null;
 
-  if (entries.length === 0) return <ScrollMenu rows={[toRow(EMPTY_ENTRY)]} />;
-
   const q = query.trim().toLowerCase();
   const sorted = [...entries].sort(SORTS[sort].compare);
   const matches = q
     ? sorted.filter((e) => e.word.toLowerCase().includes(q))
     : sorted;
 
+  const close = () => {
+    setOpen(null);
+    window.scrollTo(0, 0);
+  };
+
   return (
-    <ScrollMenu
-      rows={matches.map(toRow)}
-      search={{ value: query, onChange: setQuery }}
-      sort={{
-        value: sort,
-        options: Object.entries(SORTS).map(([value, { label }]) => ({
-          value,
-          label,
-        })),
-        onChange: (value) => setSort(value as Sort),
-      }}
-      intro={toRow(ARCHIVE_ENTRY)}
-    />
+    <>
+      {open && <WordView entry={open} onBack={close} />}
+      <div inert={!!open} style={open ? { visibility: 'hidden' } : undefined}>
+        {entries.length === 0 ? (
+          <ScrollMenu rows={[toRow(EMPTY_ENTRY)]} />
+        ) : (
+          <ScrollMenu
+            rows={matches.map((entry) => toRow(entry, setOpen))}
+            search={{ value: query, onChange: setQuery }}
+            sort={{
+              value: sort,
+              options: Object.entries(SORTS).map(([value, { label }]) => ({
+                value,
+                label,
+              })),
+              onChange: (value) => setSort(value as Sort),
+            }}
+            intro={toRow(ARCHIVE_ENTRY)}
+          />
+        )}
+      </div>
+    </>
   );
 };
 
