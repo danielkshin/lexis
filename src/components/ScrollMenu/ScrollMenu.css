@@ -35,8 +35,9 @@
     color: var(--color-text-secondary);
 
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: 0.75rem;
+    column-gap: 0.75rem;
 
     scroll-snap-align: start;
     transition:
@@ -50,6 +51,7 @@
   }
 
   .word {
+    flex: 1 1 0;
     min-width: 0;
     white-space: nowrap;
     overflow: hidden;
@@ -78,15 +80,16 @@
   }
 
   &:not(.scrolling) li.current {
-    height: auto;
-
     .word {
       white-space: normal;
       overflow-wrap: anywhere;
     }
 
     .aside {
+      position: absolute;
+      right: 0;
       opacity: 0;
+      transition: none;
     }
   }
 
@@ -107,10 +110,7 @@
   }
 
   .detail {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
+    flex-basis: 100%;
 
     font-size: 1rem;
     font-weight: normal;
